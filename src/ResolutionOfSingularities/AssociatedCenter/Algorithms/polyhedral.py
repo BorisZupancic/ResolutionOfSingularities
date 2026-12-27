@@ -20,7 +20,7 @@ from ResolutionOfSingularities.IdealOperations import *
 
 from sage.schemes.generic.algebraic_scheme import AlgebraicScheme_subscheme
 
-def associated_center_polyhedral(Y:AlgebraicScheme_subscheme, verbose=False):
+def Polyhedral_Algorithm(Y:AlgebraicScheme_subscheme, verbose=False):
     r"""
     
     Compute the associated center of a subscheme of an affine scheme, :math:`Y \subset X`, using Newton- and admissible- polyhedra. 
@@ -39,11 +39,11 @@ def associated_center_polyhedral(Y:AlgebraicScheme_subscheme, verbose=False):
         sage: from ResolutionOfSingularities import *
         sage: X.<x,y,z> = AffineSpace(3,QQ)
         sage: Y = X.subscheme(x^2 + y^3)
-        sage: Z = associated_center_polyhedral(Y); Z
+        sage: Z = Polyhedral_Algorithm(Y); Z
         Weighted subscheme of Affine Space of dimension 3 over Rational Field defined by parameters [x, 3*y] and invariant [2, 3]
         
         sage: Y = X.subscheme(x^2 + y^2*z)
-        sage: Z = associated_center_polyhedral(Y); Z
+        sage: Z = Polyhedral_Algorithm(Y); Z
         Weighted subscheme of Affine Space of dimension 3 over Rational Field defined by parameters [x, y, z] and invariant [2, 3, 3]
 
     .. WARNING:: 
@@ -55,10 +55,10 @@ def associated_center_polyhedral(Y:AlgebraicScheme_subscheme, verbose=False):
         sage: from ResolutionOfSingularities import *
         sage: X.<x,y> = AffineSpace(2,QQ)
         sage: Y = X.subscheme([(x+y^2)^2 + y^3])
-        sage: Z = global_associated_center(Y); Z
+        sage: Z = Differential_Algorithm(Y); Z
         Weighted subscheme of Affine Space of dimension 2 over Rational Field defined by parameters [x, y] and invariant [2, 3]
         sage: try:
-        ....:     Z = associated_center_polyhedral(Y)
+        ....:     Z = Polyhedral_Algorithm(Y)
         ....: except Exception as e:
         ....:     print(type(e),e)
         ....:

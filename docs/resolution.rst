@@ -1,0 +1,2 @@
+.. automodule:: ResolutionOfSingularities.Resolution
+   :members:

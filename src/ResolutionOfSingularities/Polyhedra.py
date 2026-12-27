@@ -29,15 +29,15 @@ def NewtonPolyhedron(Y: AlgebraicScheme_subscheme, xi: MultivectorField = None, 
 
     .. MATH::
        
-            \mathrm{Newt}_Y &= \mathrm{conv}\{\beta\in\mathbb{Z}_{\geq 0}^n \mid c_\beta^l \neq 0\}, \\
-            \mathrm{Newt}_\xi &= \mathrm{conv}\{\beta\in\mathbb{Z}_{\geq 0}^n \mid c_{\beta+e_i+e_j}^{ij} \neq 0\},
+        \mathrm{Newt}_Y &= \mathrm{conv}\{\beta\in\mathbb{Z}_{\geq 0}^n \mid c_\beta^l \neq 0\}, \\
+        \mathrm{Newt}_\xi &= \mathrm{conv}\{\beta\in\mathbb{Z}_{\geq 0}^n \mid c_{\beta+e_i+e_j}^{ij} \neq 0\},
 
     where 
     
     .. MATH::
     
-            Y &= \mathbf{V}\left(\sum_\beta c^1_\beta \mathbf{x}^\beta, \dots, \sum_\beta c^r_\beta \mathbf{x}^\beta\right),\\
-            \xi &= \sum_{ij}\sum_\beta c^{ij}_\beta \mathbf{x}^\beta \partial_i\wedge\partial_j.
+        Y &= \mathbf{V}\left(\sum_\beta c^1_\beta \mathbf{x}^\beta, \dots, \sum_\beta c^r_\beta \mathbf{x}^\beta\right),\\
+        \xi &= \sum_{ij}\sum_\beta c^{ij}_\beta \mathbf{x}^\beta \partial_i\wedge\partial_j.
 
     INPUT:
 
@@ -159,8 +159,8 @@ def AdmissiblePolyhedron(Y: AlgebraicScheme_subscheme, xi:MultivectorField = Non
 
     .. MATH::
 
-            \mathrm{adm}_Y(\mathbf{x}) &= \{w\in\mathbb{Q}{\geq 0}^n \mid w \cdot \beta \geq 1, \  \forall \beta \in \mathrm{Newt}_Y(\mathbf{x})\} \\ 
-            \mathrm{adm}_\xi(\mathbf{x}) &= \{w \in \mathbb{Q}_{\geq 0}^n \mid w\cdot \beta \geq 0, \ \forall \beta \in \mathrm{Newt}_\xi(\mathbf{x}) \}.
+        \mathrm{adm}_Y(\mathbf{x}) &= \{w\in\mathbb{Q}{\geq 0}^n \mid w \cdot \beta \geq 1, \  \forall \beta \in \mathrm{Newt}_Y(\mathbf{x})\} \\ 
+        \mathrm{adm}_\xi(\mathbf{x}) &= \{w \in \mathbb{Q}_{\geq 0}^n \mid w\cdot \beta \geq 0, \ \forall \beta \in \mathrm{Newt}_\xi(\mathbf{x}) \}.
 
     In words, the admissible polyhedron of :math:`(Y,\xi)` is the convex polyhedral cone defined by the linear
     inequalities that encode the following three conditions:

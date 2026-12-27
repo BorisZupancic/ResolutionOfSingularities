@@ -43,7 +43,13 @@ extlinks = {
 }
 
 templates_path = ['_templates']
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
+exclude_patterns = [
+    '_build', 'Thumbs.db', '.DS_Store',
+    # Not-ready/ignored docs.
+    'deformations.rst',
+    'associatedcenter/algorithms/local_associated_center.rst',
+    'associatedcenter/algorithms/poisson_associated_center.rst',
+]
 
 #autodoc_default_options = {
 #    'members': True,
@@ -69,3 +75,5 @@ html_theme = 'furo'
 # html_theme_path = [sage_package.sphinx.themes_path()]
 
 # pygments_style = 'sphinx'
+
+autodoc_mock_imports = ["sagemath_giac"]

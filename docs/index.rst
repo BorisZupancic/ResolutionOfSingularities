@@ -15,7 +15,8 @@ documentation for details.
    :maxdepth: 2
    :caption: Contents:
 
-   algorithms/index
+   associatedcenter/index
    weightings
    idealoperations
    polyhedra
+   resolution

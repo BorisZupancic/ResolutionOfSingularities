@@ -6,7 +6,7 @@ This is a SageMath package for performing resolution of singularities, using wei
 > What it can do right now is compute the associated center of a subscheme of an affine scheme. 
 
 ## Installation
-There are two easy ways to intall `ResolutionOfSingularties`. The only dependency is `sage`.
+There are two easy ways to install `ResolutionOfSingularties`. The only dependency is `sage`.
 
 ### Option 1: From GitHub with `pip`
 Use pip to install directly from GitHub:
@@ -29,7 +29,7 @@ Here's a simple example
 sage: from ResolutionOfSingularities import *
 sage: X.<x,y,z> = AffineSpace(3,QQ)
 sage: Y = X.subscheme(x^2 + y^2*z)
-sage: Z = global_associated_center(Y); Z
+sage: Z = AssociatedCenter(Y); Z
 Weighted subscheme of Affine Space of dimension 3 over Rational Field defined by parameters [x, y, z] and invariant [2, 3, 3]
 ```
 

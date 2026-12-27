@@ -18,9 +18,9 @@ from ResolutionOfSingularities.IdealOperations import *
 from ResolutionOfSingularities.Weightings import *
 import numpy as np
 
-def global_associated_center(Y, verbose=False):
+def Differential_Algorithm(Y, verbose=False):
     r"""
-    Compute the associated center of a subscheme of an affine scheme, :math:`Y \subset X`, using the `Method 2` of [Brais2025].
+    Computes the associated center of a subscheme of an affine scheme, :math:`Y \subset X`, using the derivatives of ideals. See [Brais2025]_.
 
     INPUT:
 
@@ -40,7 +40,7 @@ def global_associated_center(Y, verbose=False):
         
         sage: X.<x,y> = AffineSpace(QQ,2)
         sage: n = 5; Y = X.subscheme(x^2 + y^n)
-        sage: Z = global_associated_center(Y); Z
+        sage: Z = Differential_Algorithm(Y); Z
         Weighted subscheme of Affine Space of dimension 2 over Rational Field defined by parameters [x, y] and invariant [2, 5]
 
     **EXAMPLE 2: Double Cusp**
@@ -50,7 +50,7 @@ def global_associated_center(Y, verbose=False):
         sage: X.<x,y> = AffineSpace(QQ,2)
         sage: xTilde, yTilde = x+x^2, y
         sage: Y = X.subscheme(xTilde^2 + yTilde^3)
-        sage: Z = global_associated_center(Y); Z
+        sage: Z = Differential_Algorithm(Y); Z
         Weighted subscheme of Affine Space of dimension 2 over Rational Field defined by parameters [x^2 + x, y] and invariant [2, 3]
 
     **EXAMPLE 3: Whitney Umbrella**
@@ -59,7 +59,7 @@ def global_associated_center(Y, verbose=False):
         
         sage: X.<x,y,z> = AffineSpace(QQ,3)
         sage: Y = X.subscheme(x^2 + y^2*z)
-        sage: Z = global_associated_center(Y); Z
+        sage: Z = Differential_Algorithm(Y); Z
         Weighted subscheme of Affine Space of dimension 3 over Rational Field defined by parameters [x, y, z] and invariant [2, 3, 3]
 
     **EXAMPLE 4: Normal Crossings Divisor**
@@ -68,7 +68,7 @@ def global_associated_center(Y, verbose=False):
         
         sage: X.<x,y,z> = AffineSpace(QQ,3)
         sage: Y = X.subscheme(x*y*z)
-        sage: Z = global_associated_center(Y); Z
+        sage: Z = Differential_Algorithm(Y); Z
         Weighted subscheme of Affine Space of dimension 3 over Rational Field defined by parameters [x, y, z] and invariant [3, 3, 3]
 
     **EXAMPLE 5: Two Normal Crossings Divisors**
@@ -77,7 +77,7 @@ def global_associated_center(Y, verbose=False):
         
         sage: X.<x,y,z> = AffineSpace(QQ,3)
         sage: Y = X.subscheme(x*y*z + x)
-        sage: Z = global_associated_center(Y); Z
+        sage: Z = Differential_Algorithm(Y); Z
         Weighted subscheme of Affine Space of dimension 3 over Rational Field defined by parameters [y*z + 1, x] and invariant [2, 2]
 
     **EXAMPLE 6: Three Normal Crossings Divisors**
@@ -86,7 +86,7 @@ def global_associated_center(Y, verbose=False):
         
         sage: X.<x,y,z,w> = AffineSpace(QQ,4)
         sage: Y = X.subscheme(x*y*z*w + x*y)
-        sage: Z = global_associated_center(Y); Z 
+        sage: Z = Differential_Algorithm(Y); Z 
         Weighted subscheme of Affine Space of dimension 4 over Rational Field defined by parameters [z*w + 1, x, y] and invariant [3, 3, 3]
 
     REFERENCES:
