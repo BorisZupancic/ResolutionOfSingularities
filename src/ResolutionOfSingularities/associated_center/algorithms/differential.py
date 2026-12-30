@@ -14,8 +14,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 from sage.all import *
-from ResolutionOfSingularities.IdealOperations import *
-from ResolutionOfSingularities.Weightings import *
+from ResolutionOfSingularities.algebra.ideal_operations import *
+from ResolutionOfSingularities.weighted.weightings import *
 import numpy as np
 
 def Differential_Algorithm(Y, verbose=False):
@@ -28,7 +28,7 @@ def Differential_Algorithm(Y, verbose=False):
 
     OUTPUT:
 
-    - An instance of :class:`~ResolutionOfSingularities.Weightings.WeightedSubscheme`; the associated center :math:`Z^{\mathrm{as}}_\bullet(X,Y)`.
+    - An instance of :class:`~ResolutionOfSingularities.weighted.weightings.WeightedSubscheme`; the associated center :math:`Z^{\mathrm{as}}_\bullet(X,Y)`.
 
     EXAMPLES::
     

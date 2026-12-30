@@ -14,8 +14,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 from sage.all import *
-from ResolutionOfSingularities.Weightings import *
-from ResolutionOfSingularities.IdealOperations import *
+from ResolutionOfSingularities.weighted.weightings import *
+from ResolutionOfSingularities.algebra.ideal_operations import *
 
 from sage.manifolds.differentiable.multivectorfield import MultivectorField
 from sage.manifolds.differentiable.chart import DiffChart 

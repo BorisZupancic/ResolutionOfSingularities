@@ -25,11 +25,11 @@ pyrightconfig.json
 *.egg-info/
 
 #Stuff That Isn't Ready:
-src/ResolutionOfSingularities/AssociatedCenter/Algorithms/poisson_associated_center.py
-src/ResolutionOfSingularities/AssociatedCenter/Algorithms/local_associated_center.py
-src/ResolutionOfSingularities/Deformations.py 
-docs/associatedcenter/algorithms/local_associated_center.rst 
-docs/associatedcenter/algorithms/poisson_associated_center.rst 
+src/ResolutionOfSingularities/associated_center/algorithms/poisson_associated_center.py
+src/ResolutionOfSingularities/associated_center/local_associated_center.py
+src/ResolutionOfSingularities/deformations.py 
+docs/associated_center/local_associated_center.rst 
+docs/associated_center/algorithms/poisson_associated_center.rst 
 docs/deformations.rst
 
 #Scrap Folder

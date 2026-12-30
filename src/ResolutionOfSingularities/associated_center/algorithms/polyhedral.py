@@ -14,9 +14,9 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 from sage.all import *
-from ResolutionOfSingularities.Polyhedra import *
-from ResolutionOfSingularities.Weightings import *
-from ResolutionOfSingularities.IdealOperations import *
+from ResolutionOfSingularities.geometry.polyhedra import *
+from ResolutionOfSingularities.weighted.weightings import *
+from ResolutionOfSingularities.algebra.ideal_operations import *
 
 from sage.schemes.generic.algebraic_scheme import AlgebraicScheme_subscheme
 
@@ -31,7 +31,7 @@ def Polyhedral_Algorithm(Y:AlgebraicScheme_subscheme, verbose=False):
 
     OUTPUT:
 
-    - An instance of :class:`~ResolutionOfSingularties.Weightings.WeightedSubscheme`; the associated center :math:`Z^{\mathrm{as}}_\bullet(X,Y)`.
+    - An instance of :class:`~ResolutionOfSingularities.weighted.weightings.WeightedSubscheme`; the associated center :math:`Z^{\mathrm{as}}_\bullet(X,Y)`.
 
 
     EXAMPLES:: 

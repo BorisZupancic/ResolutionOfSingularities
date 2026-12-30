@@ -37,7 +37,7 @@ def restrict(I,J): #equal to (I+J)/J in R/J
 
     EXAMPLES::
 
-        sage: from ResolutionOfSingularities.IdealOperations import restrict
+        sage: from ResolutionOfSingularities.algebra.ideal_operations import restrict
         sage: R.<x,y,z> = PolynomialRing(QQ,3)
         sage: I = R.ideal(x^2 + y^2 - z^2)
         sage: J = R.ideal(z-1)
@@ -80,7 +80,7 @@ def Diff(I, n=1):
 
     EXAMPLES::
         
-        sage: from ResolutionOfSingularities.IdealOperations import Diff
+        sage: from ResolutionOfSingularities.algebra.ideal_operations import Diff
         sage: R.<x,y,z> = PolynomialRing(QQ,3)
         sage: I = R.ideal(x*y*z)
         sage: Diff(I)
@@ -187,7 +187,7 @@ def Db(I,b,x):
 
     EXAMPLES::
         
-        sage: from ResolutionOfSingularities.IdealOperations import *
+        sage: from ResolutionOfSingularities.algebra.ideal_operations import *
         sage: R.<x,y,z,w> = PolynomialRing(QQ,4)
         sage: I = R.ideal(x*y*z + y*z*w)
         sage: Db(I,[0,1],[x])
@@ -237,7 +237,7 @@ def ord(I,p):
 
     EXAMPLES::
 
-        sage: from ResolutionOfSingularities.IdealOperations import ord
+        sage: from ResolutionOfSingularities.algebra.ideal_operations import ord
         sage: A.<x,y> = PolynomialRing(QQ, 2)
         sage: I = A.ideal(x^2 + y^3)
         sage: ord(I, [0, 0])
@@ -302,7 +302,7 @@ def maxord(I):
 
     EXAMPLES::
         
-        sage: from ResolutionOfSingularities.IdealOperations import *
+        sage: from ResolutionOfSingularities.algebra.ideal_operations import *
         sage: A.<x,y> = PolynomialRing(QQ,2)
         sage: I = A.ideal(x^2 + y^3)
         sage: maxord(I)
@@ -338,7 +338,7 @@ def in_vanishing_set(I,p):
 
     EXAMPLES::
 
-        sage: from ResolutionOfSingularities.IdealOperations import *
+        sage: from ResolutionOfSingularities.algebra.ideal_operations import *
         sage: A.<x,y> = PolynomialRing(QQ, 2)
         sage: I = A.ideal(x^2 + y^3)
         sage: in_vanishing_set(I, [0, 0])
