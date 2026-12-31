@@ -1,3 +1,6 @@
+#Pi Coding Agent
+.pi/
+
 # Python
 __pycache__/
 src/__pycache__/

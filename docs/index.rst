@@ -11,7 +11,8 @@ Resolution Of Singularities documentation
    :caption: Contents:
 
    associated_center/index
+   Orbifolds/index
    weighted/index
    algebra/index
    geometry/index
-   resolution/index
+   resolution

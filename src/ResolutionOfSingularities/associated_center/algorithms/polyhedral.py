@@ -14,6 +14,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 from sage.all import *
+from sage.schemes.affine.affine_subscheme import AlgebraicScheme_subscheme_affine
 from ResolutionOfSingularities.geometry.polyhedra import *
 from ResolutionOfSingularities.weighted.weightings import *
 from ResolutionOfSingularities.algebra.ideal_operations import *

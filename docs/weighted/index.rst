@@ -5,4 +5,4 @@ Weighted Blow-ups
    :maxdepth: 2
 
    weightings
-   blowup
+   blowups

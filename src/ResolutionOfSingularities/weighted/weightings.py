@@ -14,52 +14,70 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 from sage.all import *
-from sage.schemes.affine.affine_subscheme import AlgebraicScheme_subscheme_affine
+from sage.structure.sage_object import SageObject
 
-class WeightedSubscheme(AlgebraicScheme_subscheme_affine):
+from ..Orbifolds.schemes import OrbifoldScheme
+
+
+class WeightedSubscheme(SageObject):
     r"""
     A weighted subscheme :math:`Z_\bullet=(x_1^{a_1},\dots,x_k^{a_k})`.
 
     There are two supported forms:
 
-    1. An affine weighted subscheme of an affine scheme :math:`X = \mathrm{Spec}(R)`,
-       constructed as ``WeightedSubscheme(X, parameters, invariant)``.
-    2. A charted weighted subscheme of an ambient scheme :math:`X`,
+    1. An affine weighted subscheme of an :class:`OrbifoldScheme` or of an
+       affine scheme, constructed as ``WeightedSubscheme(X, parameters,
+       invariant)``.
+    2. A charted weighted subscheme of an ambient space :math:`X`,
        constructed as ``WeightedSubscheme(X, charts={...})``, where ``charts``
        maps chart identifiers to affine :class:`WeightedSubscheme` objects.
 
     INPUT:
 
-    - ``X`` -- the ambient scheme.
+    - ``X`` -- the ambient :class:`OrbifoldScheme` or affine scheme.
     - ``parameters`` -- list of defining parameters for an affine weighted
       subscheme.
     - ``invariant`` -- list of rational invariants for an affine weighted
       subscheme.
     - ``charts`` -- optional dictionary (or sequence) of chart-wise affine
       weighted subschemes.
+    - ``chart`` -- optional chart key when ``X`` is an :class:`OrbifoldScheme`
+      with more than one chart.
 
     EXAMPLES::
 
         sage: from ResolutionOfSingularities.weighted.weightings import *
-        sage: A.<x,y> = AffineSpace(QQ,2)
-        sage: Z = WeightedSubscheme(A, [x,y], [2,3])
+        sage: B = OrbifoldScheme(2, QQ)
+        sage: U = B.chart('x y')
+        sage: x, y = U.coordinate_ring.gens()
+        sage: Z = WeightedSubscheme(B, [x, y], [2, 3])
         sage: Z.x
         [x, y]
         sage: Z.a
         [2, 3]
+        sage: Z.ambient_space() is B
+        True
+        sage: Z.coordinate_ring is U.coordinate_ring
+        True
+
+    An affine ambient scheme is also supported::
+
+        sage: A.<x,y> = AffineSpace(QQ,2)
+        sage: Z = WeightedSubscheme(A, [x,y], [2,3])
         sage: Z.ambient_space()
         Affine Space of dimension 2 over Rational Field
 
-    A charted weighted subscheme::
+    A charted weighted subscheme over an orbifold::
 
-        sage: P = ProjectiveSpace(QQ, 2, names=['X','Y','Z'])
-        sage: X,Y,Zc = P.coordinate_ring().gens()
-        sage: A0.<y,z> = AffineSpace(QQ, 2)
-        sage: A1.<x,z> = AffineSpace(QQ, 2)
-        sage: Z0 = WeightedSubscheme(A0, [y], [2])
-        sage: Z1 = WeightedSubscheme(A1, [z], [3])
-        sage: W = WeightedSubscheme(P, charts={0: Z0, 1: Z1})
-        sage: W.ambient_space() == P
+        sage: B = OrbifoldScheme(2, QQ)
+        sage: U0 = B.chart('x y')
+        sage: x0, y0 = U0.coordinate_ring.gens()
+        sage: U1 = B.chart('u v')
+        sage: u1, v1 = U1.coordinate_ring.gens()
+        sage: Z0 = WeightedSubscheme(B, [x0], [2], chart=0)
+        sage: Z1 = WeightedSubscheme(B, [u1], [3], chart=1)
+        sage: W = WeightedSubscheme.from_charts(B, {0: Z0, 1: Z1})
+        sage: W.ambient_space() is B
         True
         sage: W.ncharts()
         2
@@ -67,25 +85,30 @@ class WeightedSubscheme(AlgebraicScheme_subscheme_affine):
         True
     """
     
-    def __init__(self, X, parameters=None, invariant=None, charts=None):
+    def __init__(self, X, parameters=None, invariant=None, charts=None, chart=None):
         if charts is not None:
             if parameters is not None or invariant is not None:
                 raise ValueError("cannot specify parameters/invariant together with charts")
+            if not isinstance(X, OrbifoldScheme) and not hasattr(X, "coordinate_ring"):
+                raise TypeError("ambient space must be an OrbifoldScheme or scheme")
             self._charted = True
             self._global_ambient = X
+            self._ambient_space = X
+            self._local_chart = None
+            self._chart_key = None
             if isinstance(charts, dict):
                 self._charts = dict(charts)
             else:
-                self._charts = {index: chart for index, chart in enumerate(charts)}
+                self._charts = {index: entry for index, entry in enumerate(charts)}
             if not self._charts:
                 raise ValueError("a charted weighted subscheme requires at least one chart")
-            for key, chart in self._charts.items():
-                if not isinstance(chart, WeightedSubscheme) or getattr(chart, "_charted", False):
+            for key, entry in self._charts.items():
+                if not isinstance(entry, WeightedSubscheme) or getattr(entry, "_charted", False):
                     raise TypeError("chart entries must be affine WeightedSubscheme objects")
-            self.x = {key: chart.x for key, chart in self._charts.items()}
-            self.a = {key: chart.a for key, chart in self._charts.items()}
-            self.marking = {key: chart.marking for key, chart in self._charts.items()}
-            self.w = {key: chart.w for key, chart in self._charts.items()}
+            self.x = {key: entry.x for key, entry in self._charts.items()}
+            self.a = {key: entry.a for key, entry in self._charts.items()}
+            self.marking = {key: entry.marking for key, entry in self._charts.items()}
+            self.w = {key: entry.w for key, entry in self._charts.items()}
             return
 
         if parameters is None or invariant is None:
@@ -94,14 +117,59 @@ class WeightedSubscheme(AlgebraicScheme_subscheme_affine):
         self._charted = False
         self._global_ambient = None
         self._charts = None
-        AlgebraicScheme_subscheme_affine.__init__(self,X,parameters)
+        self._ambient_space = X
+        if isinstance(X, OrbifoldScheme):
+            local_chart, chart_key = self._select_orbifold_chart(X, parameters, chart)
+            self._local_chart = local_chart
+            self._chart_key = chart_key
+            self._coordinate_ring = local_chart.coordinate_ring
+            self._ambient_dimension = X.dimension()
+        else:
+            if not hasattr(X, "coordinate_ring"):
+                raise TypeError("ambient space must be an OrbifoldScheme or scheme")
+            self._local_chart = None
+            self._chart_key = None
+            self._coordinate_ring = X.coordinate_ring()
+            self._ambient_dimension = (
+                X.dimension() if hasattr(X, "dimension") else self._coordinate_ring.ngens()
+            )
 
         self.x = parameters
         self.a = invariant
         self.marking = lcm(
-            ZZ(lcm(QQ(ai).denominator() for ai in  self.a) * aj) for aj in self.a
+            ZZ(lcm(QQ(ai).denominator() for ai in self.a) * aj) for aj in self.a
         )
         self.w = tuple(ZZ(self.marking/ai) for ai in self.a)
+
+    @staticmethod
+    def _select_orbifold_chart(X, parameters, chart=None):
+        charts = X.smooth_charts()
+        if chart is not None:
+            if chart in charts:
+                return charts[chart], chart
+            if not X.is_charted():
+                return X[chart], chart
+            raise KeyError(f"unknown chart {chart!r}")
+        if len(charts) == 1:
+            key, candidate = next(iter(charts.items()))
+            return candidate, key
+        if parameters:
+            candidates = []
+            for key, candidate in charts.items():
+                ring = candidate.coordinate_ring
+                if all(hasattr(p, "parent") and p.parent() == ring for p in parameters):
+                    candidates.append((key, candidate))
+            if len(candidates) == 1:
+                key, candidate = candidates[0]
+                return candidate, key
+            if len(candidates) > 1:
+                keys = [key for key, _ in candidates]
+                raise ValueError(
+                    f"parameters belong to multiple charts {keys}; specify chart explicitly"
+                )
+        raise ValueError(
+            "cannot determine the chart of the OrbifoldScheme; specify chart explicitly"
+        )
 
     @classmethod
     def from_charts(cls, X, charts):
@@ -112,9 +180,11 @@ class WeightedSubscheme(AlgebraicScheme_subscheme_affine):
         EXAMPLES::
 
             sage: from ResolutionOfSingularities import *
-            sage: A.<x> = AffineSpace(QQ, 1)
-            sage: Z = WeightedSubscheme(A, [x], [2])
-            sage: W = WeightedSubscheme.from_charts(A, {0: Z})
+            sage: B = OrbifoldScheme(1, QQ)
+            sage: U = B.chart('x')
+            sage: x = U.coordinate_ring.gen(0)
+            sage: Z = WeightedSubscheme(B, [x], [2])
+            sage: W = WeightedSubscheme.from_charts(B, {0: Z})
             sage: W.chart(0) is Z
             True
         """
@@ -177,11 +247,22 @@ class WeightedSubscheme(AlgebraicScheme_subscheme_affine):
 
     def ambient_space(self):
         r"""
-        Return the ambient scheme.
+        Return the ambient OrbifoldScheme or scheme.
         """
         if self._charted:
             return self._global_ambient
-        return super().ambient_space()
+        return self._ambient_space
+
+    @property
+    def coordinate_ring(self):
+        r"""Return the coordinate ring of the chart on which this subscheme is defined."""
+        self._require_affine()
+        return self._coordinate_ring
+
+    @property
+    def chart_key(self):
+        r"""Return the ambient OrbifoldScheme chart key, or ``None`` for a plain scheme."""
+        return self._chart_key
 
     def _require_affine(self):
         """Raise if called on a charted weighted subscheme."""
@@ -197,10 +278,12 @@ class WeightedSubscheme(AlgebraicScheme_subscheme_affine):
         EXAMPLE:: 
 
             sage: from ResolutionOfSingularities.weighted.weightings import *
-            sage: A.<x,y> = AffineSpace(QQ,2)
-            sage: Z = WeightedSubscheme(A, [x,y], [2,3])
+            sage: B = OrbifoldScheme(2, QQ)
+            sage: U = B.chart('x y')
+            sage: x, y = U.coordinate_ring.gens()
+            sage: Z = WeightedSubscheme(B, [x,y], [2,3])
             sage: Z
-            Weighted subscheme of Affine Space of dimension 2 over Rational Field defined by parameters [x, y] and invariant [2, 3]
+            Weighted subscheme of Orbifold scheme of dimension 2 over Rational Field with 1 chart(s) defined by parameters [x, y] and invariant [2, 3]
         """
         if self._charted:
             return (
@@ -230,7 +313,8 @@ class WeightedSubscheme(AlgebraicScheme_subscheme_affine):
             raise NotImplementedError(
                 "defining_ideal() is only defined chart-wise; use .chart(key).defining_ideal()"
             )
-        return super().defining_ideal()
+        ring = self.coordinate_ring
+        return ring.ideal(list(self.x)) if self.x else ring.ideal(0)
         
     def codim(self):
         r"""
@@ -260,7 +344,7 @@ class WeightedSubscheme(AlgebraicScheme_subscheme_affine):
             0
         """
         self._require_affine()
-        return self.ambient_space().dimension() - self.codim()
+        return self.coordinate_ring.ngens() - self.codim()
 
     def complete_parameters(self):  
         r"""
@@ -279,7 +363,7 @@ class WeightedSubscheme(AlgebraicScheme_subscheme_affine):
         self._require_affine()
         from sage.calculus.functions import jacobian
         
-        R = self.ambient_space().coordinate_ring()
+        R = self.coordinate_ring
         G, n = R.gens(), R.ngens(),  #standard coordinates, ambient dimension
         
         # Add algebraically independent coordinates one by one
@@ -326,8 +410,7 @@ class WeightedSubscheme(AlgebraicScheme_subscheme_affine):
                 gen = gen*(self.x[i]**p[i])
             gens.append(gen)
 
-        A = self.ambient_space()
-        R = A.coordinate_ring()
+        R = self.coordinate_ring
         Fn = R.ideal(R.ideal(gens).groebner_basis())
         return Fn
         
@@ -373,7 +456,7 @@ class WeightedSubscheme(AlgebraicScheme_subscheme_affine):
         r"""Return the weighted order of a multivector field ``xi``."""
         self._require_affine()
         #0. Access some variables for later:
-        n = self.ambient_space().dimension() #dimension of ambient space
+        n = self.coordinate_ring.ngens() #dimension of ambient space
         M = xi.domain() #The manifold that xi is defined on
         
         #1. Complete the weighted coordinates (y1,...,yl) to a full system of coordinates (y1,...,yn):

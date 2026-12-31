@@ -1,2 +1,2 @@
 from .weightings import *
-from .blowup import *
+from .blowups import *
